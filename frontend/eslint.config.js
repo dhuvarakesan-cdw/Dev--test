@@ -14,4 +14,8 @@ export default [
     plugins: { 'react-hooks': reactHooks },
     rules: reactHooks.configs.recommended.rules,
   },
+  {
+    files: ['src/**/*.test.{js,jsx}'],
+    languageOptions: { globals: globals.commonjs },
+  },
 ];

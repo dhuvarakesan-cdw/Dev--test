@@ -8,22 +8,38 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "lint": "eslint .",
+    "test": "jest"
   },
   "dependencies": {
     "react": "19.2.9",
     "react-dom": "19.2.9"
   },
   "devDependencies": {
+    "@babel/core": "7.29.17",
+    "@babel/plugin-transform-modules-commonjs": "7.29.17",
+    "@babel/preset-react": "7.29.17",
     "@eslint/js": "10.0.1",
     "@vitejs/plugin-react": "5.2.0",
+    "babel-jest": "30.5.2",
     "eslint": "10.16.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "16.5.0",
     "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
     "vite": "7.3.8"
   },
   "jest": {
-    "passWithNoTests": true
+    "testEnvironment": "jsdom",
+    "transform": {
+      "^.+\\.jsx?$": [
+        "babel-jest",
+        {
+          "presets": [["@babel/preset-react", { "runtime": "automatic" }]],
+          "plugins": ["@babel/plugin-transform-modules-commonjs"]
+        }
+      ]
+    }
   }
 }
