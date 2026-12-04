@@ -1,0 +1,63 @@
+{
+  "feature_id": "FEAT-000",
+  "origin": "http://127.0.0.1:8000",
+  "requests": {
+    "preview_health": {
+      "app": "preview",
+      "method": "GET",
+      "path": "/api/health",
+      "expected": {
+        "status": 200,
+        "media_types": ["application/json"],
+        "json": { "status": "ok" }
+      }
+    },
+    "pilot_health": {
+      "app": "pilot",
+      "method": "GET",
+      "path": "/api/health",
+      "expected": { "status": 404 }
+    },
+    "pilot_entry": {
+      "app": "pilot",
+      "method": "GET",
+      "path": "/",
+      "authentication": "none",
+      "follow_redirects": false,
+      "expected": { "status": 200, "media_types": ["text/html"] }
+    },
+    "referenced_asset": {
+      "app": "pilot",
+      "method": "GET",
+      "path_from": {
+        "request_id": "pilot_entry",
+        "source": "Every local bundled asset URL referenced by the current HTML response, resolved against the entry URL"
+      },
+      "expected": {
+        "status": 200,
+        "media_types_by_extension": {
+          ".js": ["text/javascript", "application/javascript"],
+          ".mjs": ["text/javascript", "application/javascript"],
+          ".css": ["text/css"]
+        }
+      }
+    },
+    "missing_asset": {
+      "app": "pilot",
+      "method": "GET",
+      "path": "/assets/foundation-missing.css",
+      "expected": { "status": 404 }
+    },
+    "absent_task_route": {
+      "app": "pilot",
+      "method": "GET",
+      "path": "/api/tasks",
+      "expected": { "status": 404 }
+    }
+  },
+  "scenarios": {
+    "FAC-001": ["pilot_entry", "referenced_asset", "missing_asset"],
+    "FAC-002": ["preview_health", "pilot_health", "absent_task_route", "pilot_entry"],
+    "FAC-003": ["pilot_entry", "referenced_asset", "pilot_entry", "referenced_asset"]
+  }
+}
